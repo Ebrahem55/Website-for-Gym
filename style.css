@@ -85,6 +85,48 @@ input {
   white-space: nowrap;
 }
 
+.UP{
+      position: fixed;
+    bottom: 10px;
+    right: -35px;
+    background-color: #ff5722;
+    padding: 6px;
+    border-radius: 11px;
+    font-weight: bold;
+    color: white;
+    font-size: 12px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+.UP.show{
+  right: 10px;
+}
+.icons{
+  color: #ff6a00;
+    background-color: #b9c02b;
+    padding: 10px;
+    border-radius: 32px
+
+}
+.ChooseUs .Choose h3{
+  padding: 10px 0;
+}
+.ChooseUs{
+      margin-top: 32px;
+    display: grid;
+ grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+text-align: center;
+}
+.select{
+  margin-top: 30px;
+}
+.head{
+  text-align: center;
+}
+.head p{
+  color: var(--color-orange);
+  margin: 10px 0;
+}
 /* ==============================
    2. Shared components
    ============================== */
@@ -124,22 +166,10 @@ input {
   flex-wrap: wrap;
   gap: 1rem;
 }
-
-.grid {
+.grid-3{
   display: grid;
-  gap: 1.5rem;
-}
-
-.grid-2 {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-.grid-3 {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
-.grid-4 {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+ grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
 }
 
 .card {
@@ -148,9 +178,11 @@ input {
   border-radius: var(--radius-card);
   background: var(--color-card);
   transition: 0.4s cubic-bezier(.2, .8, .2, 1);
+
 }
 
 .card:hover {
+  
   transform: translateY(-8px);
   border-color: var(--color-red);
   box-shadow: 0 15px 40px rgb(255 42 26 / 20%);
@@ -341,6 +373,7 @@ input {
   color: transparent;
   font-style: normal;
   -webkit-background-clip: text;
+  padding-left: 8px;
 }
 
 .lead {
@@ -361,10 +394,10 @@ input {
 }
 
 .stats-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 1.5rem;
-  text-align: center;
+    display: grid;
+    gap: 1.5rem;
+    text-align: center;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
 }
 
 .stat b {
@@ -621,114 +654,6 @@ tbody tr:hover {
 }
 
 /* ==============================
-   8. Testimonials and FAQ
-   ============================== */
-.slider {
-  position: relative;
-  max-width: 760px;
-  min-height: 240px;
-  margin: auto;
-  text-align: center;
-}
-
-.slide {
-  position: absolute;
-  inset: 0 0 40px;
-  visibility: hidden;
-  transform: translateX(30px);
-  opacity: 0;
-  transition: 0.6s cubic-bezier(.2, .8, .2, 1);
-}
-
-.slide.active {
-  visibility: visible;
-  transform: none;
-  opacity: 1;
-}
-
-.slide p {
-  font-size: clamp(1.1rem, 2.5vw, 1.6rem);
-  font-weight: 500;
-}
-
-.slide cite {
-  display: block;
-  margin-top: 1.2rem;
-  color: var(--color-red);
-  font-style: normal;
-  font-weight: 600;
-}
-
-.dots {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  display: flex;
-  justify-content: center;
-  gap: 0.6rem;
-}
-
-.dots button {
-  width: 12px;
-  height: 12px;
-  border: 0;
-  border-radius: 50%;
-  background: #444;
-  cursor: pointer;
-  transition: var(--transition);
-}
-
-.dots button.active {
-  transform: scale(1.3);
-  background: var(--color-red);
-}
-
-.faq-item {
-  overflow: hidden;
-  margin-bottom: 1rem;
-  border: 1px solid var(--color-border);
-  border-radius: 12px;
-  background: var(--color-card);
-}
-
-.faq-q {
-  position: relative;
-  width: 100%;
-  padding: 1.2rem 3rem 1.2rem 1.5rem;
-  border: 0;
-  background: transparent;
-  color: var(--color-white);
-  cursor: pointer;
-  font: 600 1rem "Poppins", sans-serif;
-  text-align: left;
-}
-
-.faq-q::after {
-  position: absolute;
-  right: 1.5rem;
-  color: var(--color-red);
-  content: "+";
-  font-size: 1.5rem;
-  transition: var(--transition);
-}
-
-.faq-q[aria-expanded="true"]::after {
-  transform: rotate(45deg);
-}
-
-.faq-a {
-  max-height: 0;
-  overflow: hidden;
-  transition: max-height 0.4s cubic-bezier(.2, .8, .2, 1);
-}
-
-.faq-a p {
-  padding: 0 1.5rem 1.3rem;
-  color: var(--color-muted);
-}
-
-/* ==============================
    9. Contact section
    ============================== */
 .contact-grid {
@@ -760,13 +685,6 @@ form textarea:focus {
 
 form .invalid {
   border-color: #ff4d4d;
-}
-
-.error {
-  display: block;
-  min-height: 1.1em;
-  color: #ff6b6b;
-  font-size: 0.8rem;
 }
 
 form .btn {
@@ -949,16 +867,6 @@ form .btn {
 }
 
 @media (max-width: 640px) {
-  .grid-2,
-  .grid-3,
-  .grid-4,
-  .footer-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .stats-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
 
   .section {
     padding: 4rem 0;
@@ -973,18 +881,4 @@ form .btn {
   }
 }
 
-/* Respect reduced-motion preferences */
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    scroll-behavior: auto !important;
-    animation: none !important;
-    transition: none !important;
-  }
 
-  .fade {
-    transform: none;
-    opacity: 1;
-  }
-}

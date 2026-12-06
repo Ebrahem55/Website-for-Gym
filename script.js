@@ -10,6 +10,26 @@ const selectAll = (selector, parent = document) => [...parent.querySelectorAll(s
 const navbar = select("#navbar");
 const burger = select("#burger");
 const navLinks = select("#navLinks");
+let span=document.querySelector(".UP")
+
+window.onscroll=function(){
+  console.log(scrollY)
+}
+window.onscroll=function(){
+  if(this.scrollY>=300){
+    span.classList.add("show");
+  }
+  else{
+    
+    span.classList.remove("show");
+  }
+}
+span.onclick=function(){
+  window.scrollTo({
+    top:0,
+    behavior: "smooth",
+  });
+};
 
 function closeMenu() {
   navLinks.classList.remove("open");
@@ -156,7 +176,7 @@ const tabsContainer = select("#dayTabs");
 const scheduleBody = select("#scheduleBody");
 
 function renderSchedule(day) {
-  // Build table cells with DOM methods rather than injecting HTML strings.
+
   scheduleBody.replaceChildren();
 
   schedule[day].forEach(([time, className, trainer]) => {
@@ -223,100 +243,12 @@ function initializeComparisonSliders() {
   });
 }
 
-/* ==============================
-   7. Testimonial slider
-   ============================== */
-function initializeTestimonials() {
-  const slides = selectAll(".slide");
-  const dotsContainer = select("#dots");
-  let currentSlide = 0;
-  let rotationTimer;
-
-  function showSlide(index) {
-    currentSlide = (index + slides.length) % slides.length;
-
-    slides.forEach((slide, slideIndex) => {
-      slide.classList.toggle("active", slideIndex === currentSlide);
-    });
-
-    selectAll("button", dotsContainer).forEach((dot, dotIndex) => {
-      const isActive = dotIndex === currentSlide;
-
-      dot.classList.toggle("active", isActive);
-      dot.setAttribute("aria-current", String(isActive));
-    });
-  }
-
-  function restartRotation() {
-    window.clearInterval(rotationTimer);
-    rotationTimer = window.setInterval(() => {
-      showSlide(currentSlide + 1);
-    }, 5000);
-  }
-
-  slides.forEach((slide, index) => {
-    const dot = document.createElement("button");
-
-    dot.type = "button";
-    dot.setAttribute("aria-label", `Show testimonial ${index + 1}`);
-
-    dot.addEventListener("click", () => {
-      showSlide(index);
-      restartRotation();
-    });
-
-    dotsContainer.appendChild(dot);
-  });
-
-  showSlide(0);
-  restartRotation();
-}
-
-/* ==============================
-   8. FAQ accordion
-   ============================== */
-function initializeFaq() {
-  const questions = selectAll(".faq-q");
-
-  questions.forEach(question => {
-    question.addEventListener("click", () => {
-      const shouldOpen = question.getAttribute("aria-expanded") !== "true";
-
-      // Close every answer first, then open the selected one if needed.
-      questions.forEach(item => {
-        item.setAttribute("aria-expanded", "false");
-        item.nextElementSibling.style.maxHeight = null;
-      });
-
-      if (shouldOpen) {
-        const answer = question.nextElementSibling;
-
-        question.setAttribute("aria-expanded", "true");
-        answer.style.maxHeight = `${answer.scrollHeight}px`;
-      }
-    });
-  });
-}
 
 /* ==============================
    9. Contact form validation
    ============================== */
 const contactForm = select("#contactForm");
 const formSuccess = select("#formSuccess");
-
-const validationRules = {
-  name: value => value.trim().length >= 2
-    ? true
-    : "Please enter your name (min. 2 characters).",
-
-  phone: value => /^[+]?[\d\s()-]{7,16}$/.test(value.trim())
-    ? true
-    : "Please enter phone number.",
-
-  message: value => value.trim().length >= 10
-    ? true
-    : "Message must be at least 10 characters."
-};
 
 function validateField(field) {
   const validationResult = validationRules[field.name](field.value);
@@ -379,8 +311,6 @@ function initializeApp() {
   initializeCounters();
   initializeSchedule();
   initializeComparisonSliders();
-  initializeTestimonials();
-  initializeFaq();
   initializeContactForm();
   updateFooterYear();
 }
