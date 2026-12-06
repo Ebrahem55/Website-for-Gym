@@ -3,17 +3,23 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta property="og:image" content="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1200&q=70">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
   <title>Roma Gym</title>
+  <meta name="description" content="Roma Gym – bodybuilding, CrossFit, yoga, boxing and nutrition plans.">
+  <meta property="og:title" content="Roma Gym">
+  <meta property="og:description" content="Train hard. Live strong.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1200&q=70">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏋️</text></svg>">
 
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap">
   <link rel="stylesheet" href="style.css">
-
-  
 </head>
 <body>
-  
-  <span class="UP">UP</span>
+
+  <button class="UP" id="upBtn" type="button" aria-label="Back to top">UP</button>
+
   <!-- Main navigation -->
   <header class="navbar" id="navbar">
     <nav class="container nav-inner" aria-label="Main navigation">
@@ -45,7 +51,7 @@
         alt="Athlete lifting weights in a dark gym" fetchpriority="high">
       <div class="container hero-content">
         <p class="eyebrow">Shape your body</p>
-        <h1>BE<em>STRONG</em><br>TRANING HARD</h1>
+        <h1>BE <em>STRONG</em><br>TRAINING HARD</h1>
         <div class="btn-row">
           <a class="btn btn-red" href="#pricing">Join Now</a>
           <a class="btn btn-outline" href="#contact">Book a Free Trial</a>
@@ -62,44 +68,41 @@
         <div class="stat fade"><b data-count="12">0</b><span>Years of Experience</span></div>
       </div>
     </section>
-<section class="select">
-  <div class="head">
-    <p>why choose us</p>
-    <h2>PUSH YOUR LIMITS FORWARD</h2>
-  </div>
-  <div class="ChooseUs">
-  <div class="Choose">
-    <span class="material-symbols-outlined icons">
-fitness_center
-</span>
-    <h3>Proffesinal training plan</h3>
-    <p>In laborum, quos consequuntur incidunt a Quod eligendi laboriosam accusantium eos?</p>
-  </div>
-  <div class="Choose">
-   <span class="material-symbols-outlined icons">
-weight
-</span>
-    <h3>Modern equipment</h3>
-    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Iure, tenetur id? eligendi voluptatibus quidem aspernatur dolor? Quod eligendi laboriosam accusantium eos?</p>
-  </div>
-  <div class="Choose">
-    <span class="material-symbols-outlined icons">
-sports_martial_arts
-</span>
-    <h3>Healthy nutrition plan</h3>
-    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Iure, tenetur id? In laborum, quos consequuntur incidunt atque recusandae eveniet delectus</p>
-  </div>
-  <div class="Choose">
-    <span class="material-symbols-outlined icons">
-cardiology
-</span>
-    <h3>Unique to your needs</h3>
-    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Iure, tenetur id? In laborum, quos consequuntur incidunt atque recusandae eveniet delectus eligendi voluptatibus quidem aspernatur dolor? Quod eligendi laboriosam accusantium eos?</p>
-  </div>
-  </div>
-</section>
+
+    <!-- Why choose us -->
+    <section class="section" id="why">
+      <div class="container">
+        <header class="section-head fade">
+          <p class="eyebrow">Why choose us</p>
+          <h2>Push Your Limits Forward</h2>
+        </header>
+        <div class="grid grid-4 ChooseUs">
+          <article class="Choose fade">
+            <span class="material-symbols-outlined icons" aria-hidden="true">fitness_center</span>
+            <h3>Professional Training Plan</h3>
+            <p>Programs designed by certified coaches to match your level and your goals.</p>
+          </article>
+          <article class="Choose fade">
+            <span class="material-symbols-outlined icons" aria-hidden="true">weight</span>
+            <h3>Modern Equipment</h3>
+            <p>More than 120 machines and free weights, serviced and updated regularly.</p>
+          </article>
+          <article class="Choose fade">
+            <span class="material-symbols-outlined icons" aria-hidden="true">sports_martial_arts</span>
+            <h3>Healthy Nutrition Plan</h3>
+            <p>Meal plans from certified nutritionists to support your training.</p>
+          </article>
+          <article class="Choose fade">
+            <span class="material-symbols-outlined icons" aria-hidden="true">cardiology</span>
+            <h3>Unique to Your Needs</h3>
+            <p>Every member gets a plan that fits their schedule, body and progress.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <!-- Services -->
-    <section class="section" id="services">
+    <section class="section dark" id="services">
       <div class="container">
         <header class="section-head fade">
           <p class="eyebrow">What we offer</p>
@@ -117,7 +120,7 @@ cardiology
     </section>
 
     <!-- Membership plans -->
-    <section class="section dark" id="pricing">
+    <section class="section" id="pricing">
       <div class="container">
         <header class="section-head fade">
           <p class="eyebrow">Memberships</p>
@@ -145,7 +148,7 @@ cardiology
     </section>
 
     <!-- Trainers -->
-    <section class="section" id="trainers">
+    <section class="section dark" id="trainers">
       <div class="container">
         <header class="section-head fade">
           <p class="eyebrow">Meet the team</p>
@@ -161,13 +164,13 @@ cardiology
     </section>
 
     <!-- Weekly class schedule -->
-    <section class="section dark" id="schedule">
+    <section class="section" id="schedule">
       <div class="container">
         <header class="section-head fade">
           <p class="eyebrow">Plan your week</p>
           <h2>Class Schedule</h2>
         </header>
-        <div class="tabs fade" id="dayTabs" role="tablist" aria-label="Choose a day"></div>
+        <div class="tabs fade" id="dayTabs" aria-label="Choose a day"></div>
         <div class="table-wrap fade">
           <table>
             <caption class="sr-only">Classes for the selected day</caption>
@@ -179,7 +182,7 @@ cardiology
     </section>
 
     <!-- Before and after comparisons -->
-    <section class="section" id="results">
+    <section class="section dark" id="results">
       <div class="container">
         <header class="section-head fade">
           <p class="eyebrow">Real results</p>
@@ -207,31 +210,36 @@ cardiology
         </div>
       </div>
     </section>
+
     <!-- Contact details and form -->
-    <section class="section dark" id="contact">
+    <section class="section" id="contact">
       <div class="container">
         <header class="section-head fade">
           <p class="eyebrow">Get in touch</p>
           <h2>Start Today</h2>
         </header>
         <div class="grid grid-2 contact-grid">
-          <form class="card fade" id="contactForm" novalidate action="">
+          <form class="card fade" id="contactForm" novalidate>
             <label for="name">Name</label>
-            <input id="name" name="name" type="text" autocomplete="name" required placeholder="Enter you name">
+            <input id="name" name="name" type="text" autocomplete="name" required placeholder="Enter your name">
+            <small class="error" data-for="name"></small>
 
             <label for="phone">Phone</label>
-            <input id="phone" name="phone" type="tel" autocomplete="tel" required placeholder="Enter you phone number">
+            <input id="phone" name="phone" type="tel" autocomplete="tel" required placeholder="Enter your phone number">
+            <small class="error" data-for="phone"></small>
 
             <label for="message">Message</label>
-            <textarea id="message" name="message" rows="4" required></textarea>
+            <textarea id="message" name="message" rows="4" required placeholder="How can we help you?"></textarea>
+            <small class="error" data-for="message"></small>
 
             <button class="btn btn-red" type="submit">Send Message</button>
             <p class="success" id="formSuccess" role="status" hidden>✅ Thank you! We'll contact you shortly.</p>
           </form>
 
           <div class="fade">
+            <!-- Replace the q= value with your real address -->
             <iframe class="map" title="Roma Gym location map" loading="lazy"
-              src=""></iframe>
+              src="https://www.google.com/maps?q=Rome,Italy&output=embed"></iframe>
             <div class="card hours">
               <h3>Working Hours</h3>
               <ul>
@@ -262,10 +270,11 @@ cardiology
       <div>
         <h4>Follow Us</h4>
         <div class="socials">
-          
           <a href="https://facebook.com" aria-label="Facebook" rel="noopener noreferrer" target="_blank">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.3v7A10 10 0 0 0 22 12z"/></svg>
           </a>
           <a href="https://youtube.com" aria-label="YouTube" rel="noopener noreferrer" target="_blank">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3L10 15z"/></svg>
           </a>
         </div>
       </div>
@@ -273,7 +282,6 @@ cardiology
     <p class="copy">&copy; <span id="year"></span> Roma Gym. All rights reserved.</p>
   </footer>
 
-    <script src="script.js"></script>
-
+  <script src="script.js"></script>
 </body>
 </html>

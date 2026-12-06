@@ -5,31 +5,12 @@ const select = (selector, parent = document) => parent.querySelector(selector);
 const selectAll = (selector, parent = document) => [...parent.querySelectorAll(selector)];
 
 /* ==============================
-   2. Navigation
+   2. Navigation and back-to-top
    ============================== */
 const navbar = select("#navbar");
 const burger = select("#burger");
 const navLinks = select("#navLinks");
-let span=document.querySelector(".UP")
-
-window.onscroll=function(){
-  console.log(scrollY)
-}
-window.onscroll=function(){
-  if(this.scrollY>=300){
-    span.classList.add("show");
-  }
-  else{
-    
-    span.classList.remove("show");
-  }
-}
-span.onclick=function(){
-  window.scrollTo({
-    top:0,
-    behavior: "smooth",
-  });
-};
+const upBtn = select("#upBtn");
 
 function closeMenu() {
   navLinks.classList.remove("open");
@@ -53,7 +34,12 @@ function initializeNavigation() {
 
   window.addEventListener("scroll", () => {
     navbar.classList.toggle("scrolled", window.scrollY > 50);
+    upBtn.classList.toggle("show", window.scrollY >= 300);
   }, { passive: true });
+
+  upBtn.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
 }
 
 /* Highlight the navigation link for the section currently in view. */
@@ -82,11 +68,18 @@ function initializeFadeAnimations() {
   const elements = selectAll(".fade");
 
   const observer = new IntersectionObserver((entries, currentObserver) => {
-    entries.forEach((entry, index) => {
+    entries.forEach(entry => {
       if (!entry.isIntersecting) return;
 
-      entry.target.classList.add("show");
-      currentObserver.unobserve(entry.target);
+      const element = entry.target;
+      element.classList.add("show");
+
+      // Remove the stagger delay once revealed so hover effects respond instantly.
+      element.addEventListener("transitionend", event => {
+        if (event.propertyName === "opacity") element.style.transitionDelay = "";
+      });
+
+      currentObserver.unobserve(element);
     });
   }, { threshold: 0.12 });
 
@@ -137,38 +130,38 @@ function initializeCounters() {
    ============================== */
 const schedule = {
   Monday: [
-    ["07:00", "Bodybuilding", "Ibrahem"],
-    ["12:00", "Yoga", "Mohamed"],
-    ["18:30", "CrossFit","Saif"]
+    ["07:00", "Bodybuilding", "Marco Rossi"],
+    ["12:00", "Yoga", "Sofia Conti"],
+    ["18:30", "CrossFit", "Giulia Bianchi"]
   ],
   Tuesday: [
-    ["07:00", "Cardio Blast", "Ali"],
-    ["17:00", "Boxing", "Ahmed"],
-    ["19:00", "Nutrition Talk", "Mohamed"]
+    ["07:00", "Cardio Blast", "Giulia Bianchi"],
+    ["17:00", "Boxing", "Luca Romano"],
+    ["19:00", "Nutrition Talk", "Marco Rossi"]
   ],
   Wednesday: [
-    ["07:00", "Yoga", "Mahmoud"],
-    ["12:30", "CrossFit", "Mohamed"],
-    ["19:00", "Bodybuilding", "Ali"]
+    ["07:00", "Yoga", "Sofia Conti"],
+    ["12:30", "CrossFit", "Giulia Bianchi"],
+    ["19:00", "Bodybuilding", "Marco Rossi"]
   ],
   Thursday: [
-    ["07:00", "Boxing", "Ali"],
-    ["18:00", "Cardio Blast", "Ahmed"],
-    ["20:00", "Yoga Flow", "Mohamed"]
+    ["07:00", "Boxing", "Luca Romano"],
+    ["18:00", "Cardio Blast", "Giulia Bianchi"],
+    ["20:00", "Yoga Flow", "Sofia Conti"]
   ],
   Friday: [
-    ["07:00", "CrossFit", "Ali"],
-    ["17:30", "Bodybuilding", "Ahmed"],
-    ["19:00", "Boxing", "Ayman"]
+    ["07:00", "CrossFit", "Giulia Bianchi"],
+    ["17:30", "Bodybuilding", "Marco Rossi"],
+    ["19:00", "Boxing", "Luca Romano"]
   ],
   Saturday: [
-    ["09:00", "CrossFit", "Mohamed"],
-    ["11:00", "Yoga", "Ibrahem"],
-    ["13:00", "Boxing", "Moaz"]
+    ["09:00", "CrossFit", "Giulia Bianchi"],
+    ["11:00", "Yoga", "Sofia Conti"],
+    ["13:00", "Boxing", "Luca Romano"]
   ],
   Sunday: [
-    ["10:00", "Yoga", "Mohamed"],
-    ["12:00", "Stretch", "Ali"]
+    ["10:00", "Yoga", "Sofia Conti"],
+    ["12:00", "Stretch", "Marco Rossi"]
   ]
 };
 
@@ -176,7 +169,6 @@ const tabsContainer = select("#dayTabs");
 const scheduleBody = select("#scheduleBody");
 
 function renderSchedule(day) {
-
   scheduleBody.replaceChildren();
 
   schedule[day].forEach(([time, className, trainer]) => {
@@ -192,11 +184,10 @@ function renderSchedule(day) {
   });
 
   selectAll(".tab", tabsContainer).forEach(tab => {
-    const isSelected = tab.dataset.day === day;
+    const isActive = tab.dataset.day === day;
 
-    tab.classList.toggle("active", isSelected);
-    tab.setAttribute("aria-selected", String(isSelected));
-    tab.tabIndex = isSelected ? 0 : -1;
+    tab.classList.toggle("active", isActive);
+    tab.setAttribute("aria-pressed", String(isActive));
   });
 }
 
@@ -208,8 +199,7 @@ function initializeSchedule() {
     tab.className = "tab";
     tab.textContent = day;
     tab.dataset.day = day;
-    tab.setAttribute("role", "tab");
-    tab.setAttribute("aria-selected", "false");
+    tab.setAttribute("aria-pressed", "false");
 
     tab.addEventListener("click", () => renderSchedule(day));
     tabsContainer.appendChild(tab);
@@ -243,16 +233,22 @@ function initializeComparisonSliders() {
   });
 }
 
-
 /* ==============================
-   9. Contact form validation
+   7. Contact form validation
    ============================== */
 const contactForm = select("#contactForm");
 const formSuccess = select("#formSuccess");
 
+// Each rule returns true when valid, or an error message when invalid.
+const validationRules = {
+  name: value => value.trim().length >= 2 || "Please enter your name",
+  phone: value => /^[+\d][\d\s-]{7,14}$/.test(value.trim()) || "Please enter a valid phone number",
+  message: value => value.trim().length >= 5 || "Please write a short message"
+};
+
 function validateField(field) {
   const validationResult = validationRules[field.name](field.value);
-  const errorMessage = select(`.error[data-for="${field.name}"]`);
+  const errorMessage = select(`.error[data-for="${field.name}"]`, contactForm);
   const isValid = validationResult === true;
 
   errorMessage.textContent = isValid ? "" : validationResult;
@@ -297,7 +293,7 @@ function initializeContactForm() {
 }
 
 /* ==============================
-   10. Footer year
+   8. Footer year
    ============================== */
 function updateFooterYear() {
   select("#year").textContent = new Date().getFullYear();
